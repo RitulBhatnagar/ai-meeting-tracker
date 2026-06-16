@@ -1,0 +1,53 @@
+Sprint Planning Meeting - Q3 Sprint 7
+Date: June 16, 2026
+Attendees: Alice (Engineering Lead), Bob (Backend), Charlie (Frontend), Diana (QA), Marcus (Product)
+
+---
+
+Marcus: Alright everyone, let's kick off Sprint 7 planning. We have two big priorities this sprint: finishing the auth service migration and getting the dashboard MVP out to beta users.
+
+Alice: Before we start, I want to flag that the auth migration is more complex than we estimated. We found that three downstream services depend on the old token format. I'd say this is now a two-sprint effort if we want to do it properly.
+
+Marcus: That's a concern. Can we scope it down? What's the minimum we need for the compliance deadline?
+
+Alice: The compliance deadline is July 15th, so we have about four weeks. If we only migrate the session token storage and leave the refresh token logic for Sprint 8, we can make it.
+
+Marcus: Okay, let's go with that. Decision: scope the auth migration to session tokens only for this sprint. Refresh tokens move to Sprint 8.
+
+Bob: I can own the backend auth work. I'll have the session token storage migrated by June 25th. I'll also need to update the API documentation to reflect the new token schema.
+
+Alice: Good. Bob, can you also coordinate with the mobile team? They mentioned last week they have questions about the token expiry behavior.
+
+Bob: Sure, I'll set up a call with them by end of this week.
+
+Charlie: On the dashboard side, I have the core chart components done. What's left is the filter panel and the CSV export feature. I think the filter panel is must-have for beta, but CSV export could be a fast-follow.
+
+Marcus: Agreed. Let's cut CSV export from this sprint. The filter panel is critical — beta users specifically asked for owner and date filters.
+
+Charlie: Got it. I'll have the filter panel done by June 22nd. Diana, can you start testing the dashboard once the charts are up? That'd be around June 19th.
+
+Diana: Yes, I can do that. I'll need a staging environment to test against. Bob, is staging ready?
+
+Bob: Not yet. I need to get that spun up — I'll have it done by June 18th. That's actually the most urgent thing I have right now.
+
+Diana: Perfect. I'll also write up the QA checklist for the auth migration so we have clear acceptance criteria.
+
+Marcus: Great. One thing still unresolved — we haven't decided on the rollout strategy for the auth migration. Do we do a gradual rollout or flip all users at once?
+
+Alice: I'd strongly recommend gradual — 10% of users first, monitor for 48 hours, then full rollout. We got burned doing a big-bang deploy last quarter.
+
+Marcus: Makes sense. We'll go gradual. Can someone document the rollout plan before we start the migration?
+
+Alice: I'll own that. I'll have a rollout runbook written by June 20th.
+
+Marcus: Perfect. Any other blockers?
+
+Charlie: One more thing — we still don't have a decision on which charting library to standardize on. I've been using Recharts but I know there was a discussion about switching to Victory.
+
+Marcus: Let's not let that block this sprint. Charlie, keep using Recharts for now. We'll revisit the library decision in the Sprint 8 kickoff.
+
+Alice: Agreed. Final question — are we doing daily standups async or sync this sprint?
+
+Marcus: Let's do async via Slack. Post updates by 9 AM each day. If there's a blocker, ping me directly.
+
+Marcus: Alright, I think we're good. Sprint starts tomorrow, June 17th. Let's get it done.

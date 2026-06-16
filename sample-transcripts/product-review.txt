@@ -1,0 +1,61 @@
+Product Review Meeting - Q2 Feature Retrospective
+Date: June 10, 2026
+Attendees: Priya (CPO), Jordan (Product Manager), Sam (Design Lead), Alex (Data), Leila (Engineering Manager)
+
+---
+
+Priya: Thanks for joining everyone. The goal today is to review the three features we shipped in Q2 and decide what to double down on in Q3. We have the engagement data from Alex, and Sam has some user research findings.
+
+Alex: I'll start with the numbers. The AI summary feature had a 62% adoption rate in the first two weeks — that's well above our 40% target. Users are opening summaries an average of 3.2 times after creation, which tells us they're actually referencing them, not just generating and forgetting.
+
+Priya: That's really strong. What about the action item tracker?
+
+Alex: The tracker has lower adoption — 38% — but the users who do use it are very sticky. Retention for tracker users is 89% week-over-week versus 61% for non-tracker users. So it's a high-value feature for those who find it.
+
+Jordan: The problem is discoverability. We buried the tracker in a settings panel during the beta. Sam, I know you have thoughts on this.
+
+Sam: Yes, the research is pretty clear. In five of our seven user interviews, participants said they didn't know the tracker existed until we pointed it out. The icon is too subtle and the onboarding flow skips it entirely. My recommendation is to surface the tracker on the main meeting view and add a tooltip on first use.
+
+Priya: That makes sense. Jordan, can you work with Sam to redesign the tracker entry point? I'd like to see a mockup before the end of the month.
+
+Jordan: Sure. Sam, can we schedule a working session this week?
+
+Sam: Wednesday works for me. I'll book it.
+
+Priya: The third feature — real-time co-editing — had a rougher launch. Leila, can you give us a quick post-mortem?
+
+Leila: Honestly, it wasn't ready when we shipped it. We had three production incidents in the first week due to race conditions in the conflict resolution logic. We've since patched those, but it shook user trust. The error rate is now under 0.1% but we haven't fully recovered the initial cohort's usage.
+
+Priya: What does recovery look like? Is there a path to winning those users back?
+
+Leila: We need to do two things. First, proactively reach out to users who hit errors and offer them extended access or credits — that's a customer success action. Second, we need to add automated testing for the conflict resolution logic so this doesn't happen again. We got here because we only had manual QA on that path.
+
+Alex: I can pull a list of affected users from the incident logs. Maybe 200 users saw at least one error in that first week.
+
+Priya: Alex, can you export that list and share it with Customer Success by Friday?
+
+Alex: Done, I'll have it ready.
+
+Priya: Leila, who should own the automated testing work?
+
+Leila: That's Raj's area — he's not on this call but I'll loop him in. He should be able to scope it this week and have tests written by end of June.
+
+Jordan: One thing I want to flag: we've gotten a lot of requests for offline mode. It came up in 4 out of 7 user interviews. I think it needs to be on the Q3 roadmap.
+
+Priya: I hear you, but offline mode is a significant engineering investment. Leila, what's your gut on the effort?
+
+Leila: Minimum viable offline would be read-only access to cached summaries. That's maybe 3 weeks of work. Full offline with sync is a quarter-long project.
+
+Priya: Let's start with read-only offline for Q3 and revisit full offline for Q4. Jordan, add it to the roadmap doc.
+
+Jordan: Will do.
+
+Priya: Anything else we need to decide today?
+
+Sam: One open question — we still don't have a clear answer on whether we're supporting dark mode this year. Three users brought it up in research and it's sitting in our backlog ungroomed.
+
+Priya: Not a Q3 priority. Let's push it to the backlog review in July. Sam, can you add it to the July agenda?
+
+Sam: I'll add it.
+
+Priya: Okay, let's wrap up. Good session everyone. Key decisions: double down on AI summaries, improve tracker discoverability, read-only offline for Q3, and the co-editing team will do outreach plus add automated tests. Let's reconvene in two weeks to check on progress.
